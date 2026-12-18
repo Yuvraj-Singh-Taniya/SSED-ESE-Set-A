@@ -110,7 +110,7 @@ Registry links (fill in):
 - `https://hub.docker.com/r/<your-dockerhub-username>/bookstore-backend`
 - `https://hub.docker.com/r/<your-dockerhub-username>/bookstore-frontend`
 
-Optional local test before Kubernetes: `cp .env.example .env && docker compose up --build`, then open http://localhost:8080.
+Optional local test before Kubernetes: `cp .env.example .env && docker compose up --build`, then open http://localhost:8081 (this repo maps the frontend to 8081 and the backend to 3100, because 8080 and 3000 were already in use).
 
 **How the database connection string reaches the backend:** the app reads only `DATABASE_URL`. In Kubernetes, `k8s/05-backend.yaml` builds it from the ConfigMap (`DB_HOST`, `DB_PORT`, `DB_NAME`) and the Secret (`DB_USER`, `DB_PASSWORD`) using `$(VAR)` substitution:
 
